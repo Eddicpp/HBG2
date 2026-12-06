@@ -1,4 +1,12 @@
 import { siteRoutes, type SitePath, type SiteRoute } from "@/lib/site";
+import { PRIVACY_URL } from "@/lib/config";
+
+export const legalSources: Partial<Record<SitePath, string>> = {
+  "/privacy": PRIVACY_URL ?? "https://cashking.biz/privacy",
+  "/termini": "https://cashking.biz/termini",
+  "/dpa": "https://cashking.biz/dpa",
+  "/nda": "https://cashking.biz/nda",
+};
 
 const sectionFallbacks: Partial<Record<SitePath, string>> = {
   "/funzioni": "/#funzioni",
@@ -8,7 +16,7 @@ const sectionFallbacks: Partial<Record<SitePath, string>> = {
   "/da-excel": "/#excel",
 };
 
-export function routeHref(route: SiteRoute, fallback = sectionFallbacks[route.path]) {
+export function routeHref(route: SiteRoute, fallback = sectionFallbacks[route.path] ?? legalSources[route.path]) {
   return route.published ? route.path : fallback;
 }
 

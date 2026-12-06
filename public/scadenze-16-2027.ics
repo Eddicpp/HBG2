@@ -1,0 +1,173 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//CashKing//Scadenze del 16 2027//IT
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:scadenze16-20270118@cashking.biz
+DTSTAMP:20261206T093752Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:Versamenti del 16: IVA mensile\, ritenute\, contributi
+DESCRIPTION:Date indicative\, verifica con il tuo commercialista. Generato
+  da CashKing.
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Versamenti del 16
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:scadenze16-20270216@cashking.biz
+DTSTAMP:20261206T093752Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:Versamenti del 16: IVA mensile\, ritenute\, contributi
+DESCRIPTION:Date indicative\, verifica con il tuo commercialista. Generato
+  da CashKing.
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Versamenti del 16
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:scadenze16-20270316@cashking.biz
+DTSTAMP:20261206T093752Z
+DTSTART;VALUE=DATE:20270316
+DTEND;VALUE=DATE:20270317
+SUMMARY:Versamenti del 16: IVA mensile\, ritenute\, contributi
+DESCRIPTION:Date indicative\, verifica con il tuo commercialista. Generato
+  da CashKing.
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Versamenti del 16
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:scadenze16-20270416@cashking.biz
+DTSTAMP:20261206T093752Z
+DTSTART;VALUE=DATE:20270416
+DTEND;VALUE=DATE:20270417
+SUMMARY:Versamenti del 16: IVA mensile\, ritenute\, contributi
+DESCRIPTION:Date indicative\, verifica con il tuo commercialista. Generato
+  da CashKing.
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Versamenti del 16
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:scadenze16-20270517@cashking.biz
+DTSTAMP:20261206T093752Z
+DTSTART;VALUE=DATE:20270517
+DTEND;VALUE=DATE:20270518
+SUMMARY:Versamenti del 16: IVA mensile\, ritenute\, contributi
+DESCRIPTION:Date indicative\, verifica con il tuo commercialista. Generato
+  da CashKing.
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Versamenti del 16
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:scadenze16-20270616@cashking.biz
+DTSTAMP:20261206T093752Z
+DTSTART;VALUE=DATE:20270616
+DTEND;VALUE=DATE:20270617
+SUMMARY:Versamenti del 16: IVA mensile\, ritenute\, contributi
+DESCRIPTION:Date indicative\, verifica con il tuo commercialista. Generato
+  da CashKing.
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Versamenti del 16
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:scadenze16-20270716@cashking.biz
+DTSTAMP:20261206T093752Z
+DTSTART;VALUE=DATE:20270716
+DTEND;VALUE=DATE:20270717
+SUMMARY:Versamenti del 16: IVA mensile\, ritenute\, contributi
+DESCRIPTION:Date indicative\, verifica con il tuo commercialista. Generato
+  da CashKing.
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Versamenti del 16
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:scadenze16-20270820@cashking.biz
+DTSTAMP:20261206T093752Z
+DTSTART;VALUE=DATE:20270820
+DTEND;VALUE=DATE:20270821
+SUMMARY:Versamenti del 16: IVA mensile\, ritenute\, contributi
+DESCRIPTION:Date indicative\, verifica con il tuo commercialista. Generato
+  da CashKing.
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Versamenti del 16
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:scadenze16-20270916@cashking.biz
+DTSTAMP:20261206T093752Z
+DTSTART;VALUE=DATE:20270916
+DTEND;VALUE=DATE:20270917
+SUMMARY:Versamenti del 16: IVA mensile\, ritenute\, contributi
+DESCRIPTION:Date indicative\, verifica con il tuo commercialista. Generato
+  da CashKing.
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Versamenti del 16
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:scadenze16-20271018@cashking.biz
+DTSTAMP:20261206T093752Z
+DTSTART;VALUE=DATE:20271018
+DTEND;VALUE=DATE:20271019
+SUMMARY:Versamenti del 16: IVA mensile\, ritenute\, contributi
+DESCRIPTION:Date indicative\, verifica con il tuo commercialista. Generato
+  da CashKing.
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Versamenti del 16
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:scadenze16-20271116@cashking.biz
+DTSTAMP:20261206T093752Z
+DTSTART;VALUE=DATE:20271116
+DTEND;VALUE=DATE:20271117
+SUMMARY:Versamenti del 16: IVA mensile\, ritenute\, contributi
+DESCRIPTION:Date indicative\, verifica con il tuo commercialista. Generato
+  da CashKing.
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Versamenti del 16
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:scadenze16-20271216@cashking.biz
+DTSTAMP:20261206T093752Z
+DTSTART;VALUE=DATE:20271216
+DTEND;VALUE=DATE:20271217
+SUMMARY:Versamenti del 16: IVA mensile\, ritenute\, contributi
+DESCRIPTION:Date indicative\, verifica con il tuo commercialista. Generato
+  da CashKing.
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Versamenti del 16
+END:VALARM
+END:VEVENT
+END:VCALENDAR

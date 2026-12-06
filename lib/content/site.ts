@@ -62,6 +62,7 @@ export const siteCopy = {
   related: "Per approfondire",
   externalNote: "(si apre su cashking.biz)",
   privacyLink: "Leggi l’informativa privacy",
+  pending: "[DA CONFERMARE CON CASHKING]",
   featureMenu: "Pagine delle funzioni",
   homeTitle: "CashKing – Tesoreria previsionale per PMI",
   homeDescription: "Prevedi la cassa delle prossime settimane al netto di IVA, stipendi e fornitori. 30 giorni gratis, onboarding di 45 minuti incluso, senza carta di credito.",

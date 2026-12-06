@@ -21,3 +21,5 @@ export const company = {
   foundingYear: null,
   team: null,
 };
+
+export const registeredOffice = `${company.address.street}, ${company.address.postalCode} ${company.address.city} (${company.address.district})`;

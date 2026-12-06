@@ -1,4 +1,4 @@
-export const DEMO_ANCHOR = "/#demo";
+export const DEMO_ANCHOR = "/contatti#demo";
 
 function externalUrl(value: string | undefined) {
   if (!value) return null;
@@ -11,7 +11,6 @@ function externalUrl(value: string | undefined) {
 }
 
 export const TRIAL_URL = externalUrl(process.env.NEXT_PUBLIC_TRIAL_URL)?.href ?? DEMO_ANCHOR;
-export const DEMO_URL = externalUrl(process.env.NEXT_PUBLIC_DEMO_URL)?.href ?? DEMO_ANCHOR;
 export const LOGIN_URL = externalUrl(process.env.NEXT_PUBLIC_LOGIN_URL)?.href ?? DEMO_ANCHOR;
 export const PRIVACY_URL = externalUrl(process.env.NEXT_PUBLIC_PRIVACY_URL)?.href;
 export const SHOW_PLACEHOLDERS = process.env.NEXT_PUBLIC_SHOW_PLACEHOLDERS === "true";

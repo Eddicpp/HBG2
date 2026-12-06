@@ -4,6 +4,7 @@ import { routeHref } from "@/components/landing/navigation";
 import { siteCopy } from "@/lib/content/site";
 import { siteRoutes, type SitePath } from "@/lib/site";
 import { PageHeader } from "./PageHeader";
+import { SiteAnchor } from "./SiteAnchor";
 
 type PageIntro = { path: SitePath; heading: string; description: string; intro?: string };
 
@@ -34,8 +35,8 @@ export function RelatedLinks({ paths }: { paths: readonly SitePath[] }) {
   });
   if (!links.length) return null;
   return <nav className="section shell button-group" aria-label={siteCopy.related}>
-    {links.map(({ href, label }) => href.endsWith(".ics")
-      ? <a key={href} className="button button-secondary" href={href} download>{label}</a>
+    {links.map(({ href, label }) => href.endsWith(".ics") || href.startsWith("http")
+      ? <SiteAnchor key={href} className="button button-secondary" href={href} download={href.endsWith(".ics") || undefined}>{label}</SiteAnchor>
       : <Link key={href} className="button button-secondary" href={href}>{label}</Link>)}
   </nav>;
 }

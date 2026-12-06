@@ -28,11 +28,11 @@ export default function Page() {
       <CashSimulator />
       <Features><MoreLink path="/funzioni" /></Features>
       <Invoice />
-      <Excel />
+      <Excel><MoreLink path="/da-excel" /></Excel>
       <Audience><MoreLink path="/per-chi-e" /></Audience>
       <Comparison />
       <Pricing><MoreLink path="/prezzi" /></Pricing>
-      <Security />
+      <Security><MoreLink path="/sicurezza" /></Security>
       <Testimonials />
       <Faq><MoreLink path="/faq" label={siteCopy.allQuestions} /></Faq>
       <FinalCta />

@@ -9,5 +9,7 @@ export const homeCopy = {
   forecastStep: "CashKing Tesoreria per PMI mette in fila incassi e pagamenti per le prossime settimane.",
   administration: "Riunisci conti e fatture e parti dai dati che hai già. Verifica gli abbinamenti e leggi la previsione delle prossime settimane.",
   accountantAnswer: `Lo studio non paga. L’azienda può attivare l’accesso in sola lettura con ${plans[1].name} a ${addOns.accountant.monthlyPrice.toLocaleString("it-IT")} €/mese + IVA. È incluso in ${plans[2].name} e non è disponibile in ${plans[0].name}.`,
-  demoReceived: "Abbiamo ricevuto la tua richiesta di demo.",
+  finalEyebrow: "INIZIA DAI TUOI NUMERI",
+  finalTitle: "Non aspettare fine mese per sapere quanta cassa avrai.",
+  finalDescription: "Prova gratis per 30 giorni o guarda la previsione in una demo sui tuoi numeri.",
 };

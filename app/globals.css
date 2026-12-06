@@ -255,7 +255,6 @@ ol.content-list { list-style: decimal; }
 .lead-submit button:disabled { cursor: wait; }
 .form-message { font-size: 14px; }
 .form-message:not(:empty) { margin-block: 8px; }
-.demo-form h3 { margin-bottom: 12px; }
 .ocr-form { max-width: 420px; margin-top: 20px; }
 @media (min-width: 540px) { .demo-form .lead-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .simulator-layout { align-items: start; }

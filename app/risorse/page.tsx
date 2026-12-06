@@ -10,7 +10,7 @@ const dateFormat = new Intl.DateTimeFormat("it-IT", { dateStyle: "long", timeZon
 
 export default function Page() {
   return <ContentPage page={page}>
-    {downloads.length > 0 && <ContentSection title={copy.downloads}><ul className="content-list">{downloads.map((r) => <li key={r.path}><a href={r.path}>{r.label}</a></li>)}</ul></ContentSection>}
+    {downloads.length > 0 && <ContentSection title={copy.downloads}><ul className="content-list">{downloads.map((r) => <li key={r.path}><a href={r.path} download={r.path.endsWith(".ics") || undefined}>{r.label}</a></li>)}</ul></ContentSection>}
     <ContentSection title={copy.guides}>
       <ul className="resource-list">{guides.map((g) => <li key={g.url}><h3><SiteAnchor href={g.url}>{g.title}</SiteAnchor></h3><p>{g.text}</p></li>)}</ul>
     </ContentSection>
