@@ -1,4 +1,4 @@
-export const DEMO_ANCHOR = "#demo";
+export const DEMO_ANCHOR = "/#demo";
 
 function externalUrl(value: string | undefined) {
   if (!value) return null;

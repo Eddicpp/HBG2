@@ -4,6 +4,8 @@ import { useActionState, useEffect, useState } from "react";
 import { track } from "@vercel/analytics";
 import { submitLead, type LeadState } from "@/app/actions/lead";
 import { PRIVACY_URL } from "@/lib/config";
+import { SiteAnchor } from "@/components/site/SiteAnchor";
+import { siteCopy } from "@/lib/content/site";
 
 const waitlistAction = submitLead.bind(null, "ocr_waitlist");
 const initialState: LeadState = { status: "idle" };
@@ -32,7 +34,7 @@ export function OcrWaitlistForm() {
           </div>
           <div className="lead-consent">
             <label htmlFor="ocr-privacy"><input id="ocr-privacy" name="privacy" type="checkbox" required aria-invalid={!!errors?.privacy} aria-describedby={errors?.privacy ? "ocr-privacy-error" : undefined} checked={privacy} onChange={(e) => setPrivacy(e.target.checked)} /><span>Ho preso visione {PRIVACY_URL ? "dell’informativa privacy." : "dell’uso dell’email per ricevere l’avviso."}</span></label>
-            {PRIVACY_URL && <a href={PRIVACY_URL}>Leggi l’informativa privacy</a>}
+            {PRIVACY_URL && <SiteAnchor href={PRIVACY_URL}>{siteCopy.privacyLink}</SiteAnchor>}
             {errors?.privacy && <small id="ocr-privacy-error">{errors.privacy}</small>}
           </div>
           <div className="lead-submit"><button className="button button-primary" type="submit">{pending ? "Invio in corso…" : "Avvisami quando è disponibile"}</button></div>

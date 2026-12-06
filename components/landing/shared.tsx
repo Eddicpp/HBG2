@@ -1,23 +1,26 @@
 import { ArrowRight } from "lucide-react";
 import { DEMO_URL, TRIAL_URL, withLandingUtm } from "@/lib/config";
+import { company } from "@/lib/company";
+import { siteCopy as copy } from "@/lib/content/site";
+import { NavLink } from "@/components/site/NavLink";
 import { BrandMark } from "./brand-mark";
 import { TrackedLink } from "./TrackedLink";
 
-export function Brand({ href = "#inizio" }: { href?: string }) {
+export function Brand() {
   return (
-    <a href={href} className="brand">
+    <NavLink href="/" className="brand">
       <BrandMark size={34} className="brand-icon" />
-      <span className="brand-text"><strong>CashKing</strong><small>Tesoreria per PMI</small></span>
-    </a>
+      <span className="brand-text"><strong>{company.brand}</strong><small>{copy.tagline}</small></span>
+    </NavLink>
   );
 }
 
-export function TrialLink({ section }: { section: string }) {
-  return <TrackedLink className="button button-primary" href={withLandingUtm(TRIAL_URL, section)} section={section} label="Prova gratis 30 giorni">Prova gratis 30 giorni</TrackedLink>;
+export function TrialLink({ section, label = copy.trial }: { section: string; label?: string }) {
+  return <TrackedLink className="button button-primary" href={withLandingUtm(TRIAL_URL, section)} section={section} label={label}>{label}</TrackedLink>;
 }
 
 export function DemoLink({ section }: { section: string }) {
-  return <TrackedLink className="button button-secondary" href={withLandingUtm(DEMO_URL, section)} section={section} label="Prenota una demo sui tuoi numeri">Prenota una demo sui tuoi numeri <ArrowRight size={17} aria-hidden="true" /></TrackedLink>;
+  return <TrackedLink className="button button-secondary" href={withLandingUtm(DEMO_URL, section)} section={section} label={copy.demo}>{copy.demo} <ArrowRight size={17} aria-hidden="true" /></TrackedLink>;
 }
 
 export function SectionHeading({ label, title, description, id }: { label: string; title: string; description?: string; id: string }) {

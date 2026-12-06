@@ -1,29 +1,30 @@
 import { Check, X } from "lucide-react";
 import { SHOW_PLACEHOLDERS } from "@/lib/config";
-import { plans } from "./offer";
+import { company } from "@/lib/company";
+import { comparisonCopy as copy, comparisonRows } from "@/lib/content/comparison";
+import { siteCopy } from "@/lib/content/site";
 import { SectionHeading } from "./shared";
-
-const rows = [
-  ["Previsione già pronta", "Da costruire", "[DA CONFERMARE]", "Sì, a 8 settimane"],
-  ["Cambio di banca richiesto", "No", "[DA CONFERMARE]", "No"],
-  ["Tempo di avvio", "Dipende dal file", "[DA CONFERMARE]", "45 minuti di onboarding"],
-  ["Commercialista incluso", "Condivisione manuale del file", "[DA CONFERMARE]", "Accesso in sola lettura"],
-  ["Prezzo d’ingresso", "[DA CONFERMARE: licenza]", "[DA CONFERMARE]", `Da ${plans[0].price} €/mese, IVA esclusa`],
-];
 
 export function Comparison() {
   return (
     <section className="section" aria-labelledby="confronto">
       <div className="shell">
-        <SectionHeading label="CONFRONTO" id="confronto" title="Uno strumento per la cassa, non un nuovo conto." />
-        <div className={`table-scroll${SHOW_PLACEHOLDERS ? "" : " table-compact"}`} tabIndex={SHOW_PLACEHOLDERS ? 0 : undefined} role="region" aria-label="Tabella di confronto">
+        <SectionHeading label={copy.eyebrow} id="confronto" title={copy.heading} />
+        <div className={`table-scroll${SHOW_PLACEHOLDERS ? "" : " table-compact"}`} tabIndex={SHOW_PLACEHOLDERS ? 0 : undefined} role="region" aria-label={copy.region}>
           <table>
-            <caption className="sr-only">{SHOW_PLACEHOLDERS ? "Confronto tra Excel, piattaforme complete con conto e carte e CashKing Tesoreria per PMI" : "Confronto tra Excel e CashKing Tesoreria per PMI"}</caption>
-            <thead><tr><th scope="col">Cosa confrontiamo</th><th scope="col">Excel</th>{SHOW_PLACEHOLDERS && <th scope="col">Piattaforme complete <small>con conto e carte</small></th>}<th scope="col">CashKing <small>Tesoreria per PMI</small></th></tr></thead>
-            <tbody>{rows.map(([label, excel, platforms, cashking], index) => <tr key={label}><th scope="row">{label}</th><td>{index === 1 && <X size={16} className="table-mark" aria-hidden="true" />}{SHOW_PLACEHOLDERS || !excel.startsWith("[DA CONFERMARE") ? excel : null}</td>{SHOW_PLACEHOLDERS && <td>{platforms}</td>}<td>{index === 1 ? <X size={16} className="table-mark" aria-hidden="true" /> : (index === 0 || index === 3) && <Check size={16} className="table-mark" aria-hidden="true" />}{cashking}</td></tr>)}</tbody>
+            <caption className="sr-only">{SHOW_PLACEHOLDERS ? copy.fullCaption : copy.caption}</caption>
+            <thead><tr><th scope="col">{copy.subject}</th><th scope="col">{copy.excel}</th>{SHOW_PLACEHOLDERS && <th scope="col">{copy.platforms} <small>{copy.platformDetail}</small></th>}<th scope="col">{company.brand} <small>{siteCopy.tagline}</small></th></tr></thead>
+            <tbody>{comparisonRows.map(({ label, excel, cashking, mark }) => (
+              <tr key={label}>
+                <th scope="row">{label}</th>
+                <td>{mark === "no" && <X size={16} className="table-mark" aria-hidden="true" />}{excel ?? (SHOW_PLACEHOLDERS ? copy.license : null)}</td>
+                {SHOW_PLACEHOLDERS && <td>{copy.pending}</td>}
+                <td>{mark === "no" ? <X size={16} className="table-mark" aria-hidden="true" /> : mark === "yes" && <Check size={16} className="table-mark" aria-hidden="true" />}{cashking}</td>
+              </tr>
+            ))}</tbody>
           </table>
         </div>
-        {SHOW_PLACEHOLDERS && <p className="table-hint">Scorri la tabella per vedere tutte le opzioni.</p>}
+        {SHOW_PLACEHOLDERS && <p className="table-hint">{copy.hint}</p>}
       </div>
     </section>
   );

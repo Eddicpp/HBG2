@@ -1,1 +1,3 @@
-export const HERO_TITLE = "Sai quanta cassa avrai tra 8 settimane, al netto di IVA, stipendi e fornitori?";
+import { homeCopy } from "./content/home";
+
+export const HERO_TITLE = homeCopy.heroTitle;

@@ -1,17 +1,34 @@
 import { Check } from "lucide-react";
-import { SHOW_PLACEHOLDERS } from "@/lib/config";
+import { pricingCopy as copy } from "@/lib/content/offer";
 import { plans } from "./offer";
+import type { ReactNode } from "react";
 import { SectionHeading, TrialLink } from "./shared";
 
-export function Pricing() {
+type PlanCard = (typeof plans)[number] & { highlights?: readonly string[] };
+
+export function Pricing({ data = plans, children }: { data?: readonly PlanCard[]; children?: ReactNode }) {
   return (
     <section className="section section-tint" id="prezzi" aria-labelledby="prezzi-title">
       <div className="shell">
-        <SectionHeading label="PREZZI" id="prezzi-title" title="Tre piani, un mese per provare." />
+        <SectionHeading label={copy.eyebrow} id="prezzi-title" title={copy.heading} />
         <div className="price-grid">
-          {plans.map(({ name, price, featured }) => <article className={`price-column${featured ? " price-featured" : ""}`} key={name}><div className="price-heading"><h3>{name}</h3>{SHOW_PLACEHOLDERS && featured && <span className="popular">[DA CONFERMARE: Più scelto]</span>}</div><p className="price"><strong>{price} €</strong><span> / mese</span></p><p className="tax">IVA esclusa</p><div className="plan-features">{SHOW_PLACEHOLDERS && <p>Funzioni del piano: <strong>[DA CONFERMARE]</strong></p>}</div><TrialLink section="prezzi" /></article>)}
+          {data.map((plan) => (
+            <article className={`price-column${plan.featured ? " price-featured" : ""}`} key={plan.name}>
+              <div className="price-heading"><h3>{plan.name}</h3>{plan.featured && <span className="popular">{copy.featured}</span>}</div>
+              <p className="price"><strong>{plan.price} {copy.currency}</strong><span>{copy.monthly}</span></p>
+              <p className="tax">{copy.tax}</p>
+              {plan.highlights && <p className="body-copy">{plan.audience}</p>}
+              {plan.launchPrice !== null && <p className="tax">{copy.launch(plan.launchPrice)}</p>}
+              <ul className="plan-features">
+                <li>{copy.movements(plan.monthlyMovements)}</li><li>{copy.accounts(plan.accounts)}</li><li>{copy.users(plan.users)}</li>
+              </ul>
+              {plan.highlights && <ul className="content-list plan-highlights">{plan.highlights.map((s) => <li key={s}>{s}</li>)}</ul>}
+              <TrialLink section="prezzi" />
+            </article>
+          ))}
         </div>
-        <div className="pricing-notes"><p><Check size={18} aria-hidden="true" /> Primo mese gratis, nessun vincolo</p>{SHOW_PLACEHOLDERS && <p>Sconto annuale: [DA CONFERMARE]</p>}</div>
+        <div className="pricing-notes"><p><Check size={18} aria-hidden="true" />{copy.trial}</p><p>{copy.discount}</p></div>
+        {children}
       </div>
     </section>
   );

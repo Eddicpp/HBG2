@@ -1,0 +1,31 @@
+export const offerCopy = {
+  micro: "Micro",
+  pmi: "PMI",
+  pmiPlus: "PMI Plus",
+  microAudience: "Chi inizia a gestire la tesoreria in modo strutturato",
+  pmiAudience: "Chi vuole il controllo completo sulla liquidità, ogni giorno",
+  plusAudience: "Chi vuole partire con il piede giusto e senza limiti",
+  commonFeatures: ["Scadenziario clienti e fornitori", "Saldo aggiornato", "Previsione di cassa", "Inserimento manuale", "Import Excel/CSV", "Dashboard"],
+  onboarding: "45 minuti di onboarding",
+  customOnboarding: "Onboarding personalizzato, 3 call incluse",
+  priority: "Prioritario",
+  f24: "F24 Facile",
+  reminders: "Promemoria automatici",
+  accountant: "Accesso commercialista",
+  schemaDescription: "al mese, IVA esclusa",
+};
+
+export const pricingCopy = {
+  eyebrow: "PREZZI",
+  heading: "Tre piani, un mese per provare.",
+  featured: "Il più scelto",
+  currency: "€",
+  monthly: " / mese",
+  tax: "IVA esclusa",
+  trial: "Primo mese gratis, nessun vincolo",
+  discount: "Pagamento annuale: −15%",
+  launch: (price: number) => `Prezzo di lancio: ${price} €/mese [DA CONFERMARE: disponibilità dell’offerta]`,
+  movements: (n: number | "unlimited") => n === "unlimited" ? "Movimenti illimitati" : `${n} movimenti al mese`,
+  accounts: (n: number | "unlimited") => n === "unlimited" ? "Conti illimitati" : `Fino a ${n} conti`,
+  users: (n: number | "unlimited") => n === "unlimited" ? "Utenti illimitati" : n === 1 ? "1 utente" : `Fino a ${n} utenti`,
+};

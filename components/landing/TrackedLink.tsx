@@ -3,11 +3,12 @@
 import { track } from "@vercel/analytics";
 import type { ComponentProps } from "react";
 import { Accordion } from "@/components/ui/accordion";
+import { SiteAnchor } from "@/components/site/SiteAnchor";
 
 type Props = ComponentProps<"a"> & { label: string; section: string };
 
 export function TrackedLink({ label, section, onClick, onAuxClick, ...props }: Props) {
-  return <a {...props} onClick={(event) => {
+  return <SiteAnchor {...props} onClick={(event) => {
     track("cta_click", { label, section });
     onClick?.(event);
   }} onAuxClick={(event) => {

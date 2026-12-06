@@ -1,6 +1,8 @@
 # CashKing Tesoreria per PMI
 
-Landing statica Next.js per la tesoreria previsionale. L’unica pagina pubblica è `/`.
+Sito Next.js per la tesoreria previsionale. Sono pubblicate la home, Funzioni con cinque schede di dettaglio, Come funziona, Per chi è, Prezzi, FAQ e Risorse. Il [catalogo delle route](./lib/site.ts) alimenta menu, footer, breadcrumb e `/sitemap.xml`. Pubblica una voce (`published: true`) solo quando la destinazione esiste. Il file `.ics` e le risorse successive non sono linkati finché non sono pubblicati. Le URL sconosciute mostrano una 404 con link di rientro.
+
+I [redirect delle vecchie URL](./next.config.ts) rispondono con HTTP 301 su `cashking.biz` e `www.cashking.biz`, solo per destinazioni già pubblicate. Non reindirizzano i singoli articoli `/blog/*`. I [contenuti delle pagine](./lib/content/) comprendono una selezione statica degli ultimi sei articoli: aggiorna titoli, URL e date verificandoli sull’indice pubblico del blog.
 
 ## Avvio locale
 
@@ -29,7 +31,8 @@ Il file [`vercel.json`](./vercel.json) imposta il preset Next.js. In **Settings 
 
 Imposta le variabili in **Vercel → Settings → Environment Variables** e avvia un nuovo deploy:
 
-- `NEXT_PUBLIC_TRIAL_URL`, `NEXT_PUBLIC_DEMO_URL`, `NEXT_PUBLIC_LOGIN_URL`: destinazioni HTTP(S) assolute facoltative. Senza impostazioni, le CTA puntano al modulo `#demo`. I link esterni ricevono `utm_source=landing` e `utm_content` con l’ID della sezione.
+- `NEXT_PUBLIC_SITE_URL`: origine di canonical, Open Graph, JSON-LD e sitemap. Predefinita: `https://hbg2-psi.vercel.app`. `/robots.txt` rimanda alla sitemap.
+- `NEXT_PUBLIC_TRIAL_URL`, `NEXT_PUBLIC_DEMO_URL`, `NEXT_PUBLIC_LOGIN_URL`: destinazioni HTTP(S) assolute facoltative. Senza impostazioni, le CTA puntano al modulo `/#demo`. I link esterni ricevono `utm_source=landing` e `utm_content` con l’ID della sezione.
 - `NEXT_PUBLIC_PRIVACY_URL`: URL dell’informativa pubblica. Configuralo prima di raccogliere contatti reali.
 - `LEAD_WEBHOOK_URL`: endpoint HTTPS privato che riceve JSON via `POST`. Tienilo lato server, senza prefisso `NEXT_PUBLIC_`. Attivalo dopo aver pubblicato l’informativa e verificato chi riceve e gestisce i contatti.
 - `NEXT_PUBLIC_SHOW_PLACEHOLDERS=true`: riattiva i contenuti da confermare, ad esempio in un deploy di anteprima. È spento per impostazione predefinita.
