@@ -1,7 +1,7 @@
 import { ArrowRight, ChevronDown } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { examples, featureCopy as copy, homeFeatures, type Feature } from "@/lib/content/funzioni";
+import { examples, featureCopy as copy, hubFeatures, type Feature } from "@/lib/content/funzioni";
 import { siteCopy } from "@/lib/content/site";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CashChart } from "./cash-chart";
@@ -32,7 +32,7 @@ function FeatureLink({ feature }: { feature: Feature }) {
   return feature.href && <Link className="button button-secondary" href={feature.href}>{siteCopy.more}: {feature.title}</Link>;
 }
 
-export function Features({ features = homeFeatures, title = copy.heading, children }: { features?: readonly Feature[]; title?: string; children?: ReactNode }) {
+export function Features({ features = hubFeatures, title = copy.heading, children }: { features?: readonly Feature[]; title?: string; children?: ReactNode }) {
   return (
     <section className="section" id="funzioni" aria-labelledby="funzioni-title">
       <div className="shell">

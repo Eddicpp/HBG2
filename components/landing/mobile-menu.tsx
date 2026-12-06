@@ -30,7 +30,7 @@ export function MobileMenu({ trial }: { trial: ReactNode }) {
         {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
       </button>
       <nav className="mobile-links" aria-label={copy.mobileNavigation} id={id} hidden={!open}>
-        <MenuLinks onNavigate={closeMenu} />
+        <MenuLinks variant="mobile" onNavigate={closeMenu} />
         <TrackedLink href={withLandingUtm(LOGIN_URL, "header")} label={copy.login} section="header" onClick={closeMenu}>{copy.login}</TrackedLink>
         <div onClick={closeMenu}>{trial}</div>
       </nav>

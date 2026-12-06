@@ -12,7 +12,7 @@ export function Header() {
       <div className="shell header-inner">
         <Brand />
         <nav className="desktop-nav" aria-label={copy.navigation}>
-          <MenuLinks />
+          <MenuLinks variant="desktop" />
         </nav>
         <div className="header-actions"><TrackedLink href={withLandingUtm(LOGIN_URL, "header")} label={copy.login} section="header">{copy.login}</TrackedLink><TrialLink section="header" /></div>
         <MobileMenu trial={<TrialLink section="header" />} />

@@ -18,10 +18,10 @@ export const securityCopy = {
   contact: "Contatto privacy",
 };
 export const securityItems = [
-  { title: "GDPR e DPA", confirmed: "Il DPA, l’accordo sul trattamento dei dati, è disponibile.", pending: "Dettagli sul trattamento ai sensi del GDPR: [DA CONFERMARE]." },
-  { title: "Chi vede cosa", confirmed: "Lo studio consulta i dati in sola lettura e non può modificarli.", pending: "Permessi del team aziendale: [DA CONFERMARE]." },
-  { title: "Collegamento bancario", confirmed: null, pending: "[DA CONFERMARE: PSD2 / provider]" },
-  { title: "Hosting", confirmed: null, pending: "[DA CONFERMARE]" },
+  { title: "GDPR e DPA", confirmed: "CashKing tratta i dati per conto dell’azienda come responsabile ai sensi dell’art. 28 GDPR. Il DPA è pubblico e l’elenco dei sub-responsabili è disponibile su richiesta.", link: { href: "/dpa", label: "Leggi il DPA" } },
+  { title: "Chi vede cosa", confirmed: "Ogni utente ha il suo accesso. I dati di ogni azienda sono separati; lo studio accede in sola lettura.", pending: "Permessi del team aziendale: [DA CONFERMARE CON CASHKING]." },
+  { title: "Come proteggiamo i dati", confirmed: "I dati sono cifrati in transito. Gli accessi sono controllati e registrati. Sono previsti backup periodici e procedure di disaster recovery." },
+  { title: "Dove sono i dati", confirmed: "I fornitori cloud sono nominati responsabili del trattamento. Per eventuali trasferimenti fuori dall’UE si applicano gli artt. 44–49 GDPR.", pending: "Paese e fornitore di hosting, collegamento bancario (PSD2 e provider): [DA CONFERMARE CON CASHKING]." },
 ];
 export const sections = [
   { title: "Riservatezza", text: "L’accordo di riservatezza (NDA) vincola CashKing a non usare i dati del cliente per altri scopi." },

@@ -1,48 +1,68 @@
-import { routeLabels as label, type footerGroups } from "./content/site";
+import { menuLabels, routeLabels as label, type routeGroups } from "./content/site";
 
 export const SITE_URL = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://hbg2-psi.vercel.app");
 
-type NavPlacement = "brand" | "main" | "submenu" | null;
-type FooterGroup = keyof typeof footerGroups | null;
+export type RouteGroup = keyof typeof routeGroups;
 
-function route<P extends string>(path: P, label: string, nav: NavPlacement, footerGroup: FooterGroup, published = false) {
-  return { path, label, nav, footerGroup, published };
+/**
+ * group: colonna del footer e menu a tendina in alto in cui compare la pagina.
+ * menu: "top" = voce diretta nella barra in alto; "item" = voce del menu a tendina del suo gruppo; null = solo footer.
+ * published: false finché la pagina non esiste (resta fuori da menu, footer e sitemap).
+ */
+type RouteOptions = { group?: RouteGroup; menu?: "top" | "item"; published?: boolean; menuLabel?: string };
+
+function route<P extends string>(path: P, label: string, { group, menu, published = false, menuLabel }: RouteOptions = {}) {
+  return { path, label, group: group ?? null, menu: menu ?? null, published, menuLabel: menuLabel ?? label };
 }
 
-// Main navigation follows the order of the catalogue. The 404 is not a public URL.
+// L'ordine qui è l'ordine nei menu a tendina e nelle colonne del footer. La 404 non è un URL pubblico.
 export const siteRoutes = [
-  route("/", label.home, "brand", null, true),
-  route("/funzioni", label.features, "main", "product", true),
-  route("/funzioni/tesoreria-previsionale", label.forecast, "submenu", null, true),
-  route("/funzioni/scadenziario", label.schedule, "submenu", null, true),
-  route("/funzioni/riconciliazione-bancaria", label.reconciliation, "submenu", null, true),
-  route("/funzioni/iva-e-f24", label.vat, "submenu", null, true),
-  route("/funzioni/accesso-commercialista", label.accountant, "submenu", null, true),
-  route("/come-funziona", label.onboarding, "main", "product", true),
-  route("/per-chi-e", label.audience, null, "audience", true),
-  route("/prezzi", label.pricing, "main", "product", true),
-  route("/sicurezza", label.security, "main", "product", true),
-  route("/da-excel", label.excel, null, "audience", true),
-  route("/studi-e-associazioni", label.studios, "main", "audience", true),
-  route("/risorse", label.resources, null, "resources", true),
-  route("/faq", label.faq, "main", "resources", true),
-  route("/chi-siamo", label.about, null, "company", true),
-  route("/contatti", label.contacts, "main", "company", true),
-  route("/ets", label.ets, null, "audience", true),
-  route("/scadenze-16-2027.ics", label.calendar, null, "resources", true),
-  route("/risorse/acconto-iva-2026", label.advanceVat, null, null),
-  route("/privacy", label.privacy, null, "company"),
-  route("/cookie", label.cookie, null, "company"),
-  route("/termini", label.terms, null, "company"),
-  route("/dpa", label.dpa, null, "company"),
-  route("/nda", label.nda, null, "company"),
-  route("/banche-e-integrazioni", label.integrations, null, "product"),
-  route("/risorse/modello-previsione-8-settimane", label.template, null, null),
-  route("/risorse/adeguati-assetti", label.governance, null, null),
-  route("/risorse/interessi-di-mora", label.interest, null, null),
-  route("/risorse/glossario", label.glossary, null, null),
-  route("/risorse/modello-sollecito", label.reminder, null, null),
+  route("/", label.home, { published: true }),
+
+  // Prodotto
+  route("/funzioni", label.features, { group: "product", menu: "item", published: true, menuLabel: menuLabels.allFeatures }),
+  route("/funzioni/tesoreria-previsionale", label.forecast, { group: "product", menu: "item", published: true }),
+  route("/funzioni/scadenziario", label.schedule, { group: "product", menu: "item", published: true }),
+  route("/funzioni/riconciliazione-bancaria", label.reconciliation, { group: "product", menu: "item", published: true }),
+  route("/funzioni/iva-e-f24", label.vat, { group: "product", menu: "item", published: true }),
+  route("/funzioni/accesso-commercialista", label.accountant, { group: "product", menu: "item", published: true }),
+  route("/come-funziona", label.onboarding, { group: "product", menu: "item", published: true }),
+  route("/prezzi", label.pricing, { group: "product", menu: "top", published: true }),
+  route("/sicurezza", label.security, { group: "product", menu: "item", published: true }),
+  route("/banche-e-integrazioni", label.integrations, { group: "product", menu: "item" }),
+
+  // Per chi
+  route("/per-chi-e", label.audience, { group: "audience", menu: "item", published: true, menuLabel: menuLabels.audience }),
+  route("/da-excel", label.excel, { group: "audience", menu: "item", published: true }),
+  route("/studi-e-associazioni", label.studios, { group: "audience", menu: "item", published: true }),
+  route("/ets", label.ets, { group: "audience", menu: "item", published: true }),
+
+  // Risorse
+  route("/risorse", label.resources, { group: "resources", menu: "item", published: true }),
+  route("/faq", label.faq, { group: "resources", menu: "item", published: true, menuLabel: menuLabels.faq }),
+  route("/scadenze-16-2027.ics", label.calendar, { group: "resources", published: true }),
+  route("/risorse/acconto-iva-2026", label.advanceVat),
+  route("/risorse/modello-previsione-8-settimane", label.template),
+  route("/risorse/adeguati-assetti", label.governance),
+  route("/risorse/interessi-di-mora", label.interest),
+  route("/risorse/glossario", label.glossary),
+  route("/risorse/modello-sollecito", label.reminder),
+
+  // Azienda
+  route("/chi-siamo", label.about, { group: "company", published: true }),
+  route("/contatti", label.contacts, { group: "company", menu: "top", published: true }),
+  route("/privacy", label.privacy, { group: "company", published: true }),
+  route("/cookie", label.cookie, { group: "company", published: true }),
+  route("/termini", label.terms, { group: "company", published: true }),
+  route("/dpa", label.dpa, { group: "company", published: true }),
+  route("/nda", label.nda, { group: "company", published: true }),
 ];
 
 export type SiteRoute = (typeof siteRoutes)[number];
 export type SitePath = SiteRoute["path"];
+
+/** File statici elencati tra le route (es. il calendario .ics): non sono pagine. */
+export const isFile = (path: string) => /\.[a-z0-9]+$/i.test(path);
+
+/** Pagine figlie: /funzioni/scadenziario → /funzioni. */
+export const parentPath = (path: string) => path.split("/").slice(0, -1).join("/") || "/";

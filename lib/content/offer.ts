@@ -6,7 +6,7 @@ export const offerCopy = {
   pmiAudience: "Chi vuole il controllo completo sulla liquidità, ogni giorno",
   plusAudience: "Chi vuole partire con il piede giusto e senza limiti",
   commonFeatures: ["Scadenziario clienti e fornitori", "Saldo aggiornato", "Previsione di cassa", "Inserimento manuale", "Import Excel/CSV", "Dashboard"],
-  onboarding: "45 minuti di onboarding",
+  onboarding: "1 call di onboarding di 45 minuti",
   customOnboarding: "Onboarding personalizzato, 3 call incluse",
   priority: "Prioritario",
   f24: "F24 Facile",

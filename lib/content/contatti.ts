@@ -4,7 +4,7 @@ export const page = {
   heading: "Parla con una persona di CashKing.",
 } as const;
 export const contactCopy = {
-  ways: "Tre modi per contattarci", demo: "Demo sui tuoi numeri", support: "Assistenza clienti", privacy: "Privacy e dati",
+  ways: "Altri contatti", support: "Assistenza clienti", privacy: "Privacy e dati",
   phone: "Telefono", hours: "Orari dell’assistenza", response: "Tempi di risposta",
   onboarding: "Onboarding", onboardingText: "Dopo la registrazione prenoti l’onboarding guidato di 45 minuti.", office: "Sede",
 };

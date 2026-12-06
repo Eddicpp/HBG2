@@ -10,7 +10,7 @@ export const routeLabels = {
   audience: "Per chi è",
   pricing: "Prezzi",
   security: "Sicurezza",
-  studios: "Per gli studi",
+  studios: "Studi e associazioni",
   faq: "FAQ",
   contacts: "Contatti",
   resources: "Guide e articoli",
@@ -32,11 +32,19 @@ export const routeLabels = {
   reminder: "Modello di sollecito",
 };
 
-export const footerGroups = {
+// Gruppi usati sia dal menu in alto sia dal footer, così le due navigazioni coincidono.
+export const routeGroups = {
   product: "Prodotto",
   audience: "Per chi",
   resources: "Risorse",
   company: "Azienda",
+};
+
+// Etichette brevi usate solo dentro i menu a tendina.
+export const menuLabels = {
+  allFeatures: "Tutte le funzioni",
+  audience: "Per chi è CashKing",
+  faq: "Domande frequenti",
 };
 
 export const siteCopy = {
@@ -63,7 +71,8 @@ export const siteCopy = {
   externalNote: "(si apre su cashking.biz)",
   privacyLink: "Leggi l’informativa privacy",
   pending: "[DA CONFERMARE CON CASHKING]",
-  featureMenu: "Pagine delle funzioni",
+  otherFeatures: "Altre funzioni",
+  allFeatures: "Tutte le funzioni",
   homeTitle: "CashKing – Tesoreria previsionale per PMI",
   homeDescription: "Prevedi la cassa delle prossime settimane al netto di IVA, stipendi e fornitori. 30 giorni gratis, onboarding di 45 minuti incluso, senza carta di credito.",
 };

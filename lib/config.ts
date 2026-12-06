@@ -12,7 +12,7 @@ function externalUrl(value: string | undefined) {
 
 export const TRIAL_URL = externalUrl(process.env.NEXT_PUBLIC_TRIAL_URL)?.href ?? DEMO_ANCHOR;
 export const LOGIN_URL = externalUrl(process.env.NEXT_PUBLIC_LOGIN_URL)?.href ?? DEMO_ANCHOR;
-export const PRIVACY_URL = externalUrl(process.env.NEXT_PUBLIC_PRIVACY_URL)?.href;
+export const PRIVACY_URL = externalUrl(process.env.NEXT_PUBLIC_PRIVACY_URL)?.href ?? "/privacy";
 export const SHOW_PLACEHOLDERS = process.env.NEXT_PUBLIC_SHOW_PLACEHOLDERS === "true";
 
 export function withLandingUtm(href: string, section: string) {
