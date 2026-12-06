@@ -4,9 +4,11 @@ import { Analytics } from "@vercel/analytics/next";
 import { Header } from "@/components/landing/header";
 import { Footer } from "@/components/landing/footer";
 import { MobileCtaBar } from "@/components/landing/MobileCtaBar";
+import { SiteMotion } from "@/components/site/SiteMotion";
 import { plans } from "@/components/landing/offer";
 import { company } from "@/lib/company";
 import { offerCopy } from "@/lib/content/offer";
+import { motionBootScript } from "@/lib/motion";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -57,7 +59,11 @@ const software = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="it" className={`${dmSans.variable} ${instrumentSerif.variable}`}>
+    // suppressHydrationWarning: lo script di avvio delle animazioni aggiunge un attributo a <html> prima di React.
+    <html lang="it" className={`${dmSans.variable} ${instrumentSerif.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: motionBootScript }} />
+      </head>
       <body>
         {[organization, software].map((schema) => (
           <script key={schema["@type"]} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
@@ -66,6 +72,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {children}
         <Footer />
         <MobileCtaBar />
+        <SiteMotion />
         <Analytics />
       </body>
     </html>

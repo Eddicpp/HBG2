@@ -13,6 +13,8 @@
   --gutter: 24px;
   --space: 80px;
   --product-shadow: 0 1px 2px rgba(23,20,42,.06), 0 12px 32px -12px rgba(23,20,42,.18);
+  /* Stessa curva di EASE in lib/motion.ts. */
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
 }
 
 @theme inline {
@@ -281,7 +283,8 @@ ol.content-list { list-style: decimal; }
 .faq-trigger:hover { text-decoration: underline; text-underline-offset: 4px; }
 .faq-trigger svg { flex: none; }
 .faq-trigger[data-state="open"] svg { transform: rotate(180deg); }
-.faq-content { padding-bottom: 13px; color: var(--muted); }
+.faq-content { color: var(--muted); }
+.faq-content > p { padding-bottom: 13px; }
 .final-cta { padding-block: calc(var(--space) / 2); background: var(--deep); color: white; }
 .final-cta h2 { max-width: 20ch; }
 .final-description { color: #e6dcef; margin-top: 12px; }
@@ -433,13 +436,31 @@ ol.content-list { list-style: decimal; }
   .price-column { padding-inline: 26px; }
 }
 
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    @keyframes section-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-    main:has(> .hero) > section:not(.hero) > .shell:not(:focus-within) {
-      animation: section-enter 1ms linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 75%;
-    }
+/* Animazioni: le comparse sono di components/site/SiteMotion.tsx, qui solo ciò che il CSS fa da sé. */
+.plot-bar { transform-origin: bottom; }
+.timeline li::after { transform-origin: top; }
+.step-marker::after { transform-origin: left; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion="intro"] .hero .chart-scene > * { opacity: 0; }
+
+  /* FAQ: Radix misura l'altezza della risposta; il ritaglio vale solo durante l'animazione, così il focus resta visibile. */
+  @keyframes faq-open { from { height: 0; opacity: 0; clip-path: inset(0 -8px); } to { height: var(--radix-accordion-content-height); opacity: 1; clip-path: inset(0 -8px); } }
+  @keyframes faq-close { from { height: var(--radix-accordion-content-height); opacity: 1; clip-path: inset(0 -8px); } to { height: 0; opacity: 0; clip-path: inset(0 -8px); } }
+  .faq-content[data-state="open"] { animation: faq-open .3s var(--ease-out); }
+  .faq-content[data-state="closed"] { animation: faq-close .22s var(--ease-out); }
+
+  .faq-trigger svg, .feature-disclosure summary svg, .nav-group summary svg { transition: transform .3s var(--ease-out); }
+  .button, .link-list a, .footer-links a, .nav-panel a, .role-tab-trigger, .feature-trigger, .faq-trigger, .breadcrumb a, .contact-list a {
+    transition: color .2s var(--ease-out), background-color .2s var(--ease-out), border-color .2s var(--ease-out), text-decoration-color .2s var(--ease-out), transform .2s var(--ease-out);
   }
+  .button:not(.explainer-play):active { transform: scale(.98); }
+  .button svg, .feature-cards h3 svg { transition: transform .3s var(--ease-out); }
+  .button-secondary:hover svg.lucide-arrow-right, .feature-cards li:hover h3 svg { transform: translateX(3px); }
+  .feature-cards li { transition: border-color .3s var(--ease-out), box-shadow .3s var(--ease-out), transform .3s var(--ease-out); }
+  .feature-cards li:hover { transform: translateY(-2px); box-shadow: var(--product-shadow); }
+}
+
+@media print {
+  [data-reveal], .hero .chart-scene > * { opacity: 1 !important; transform: none !important; }
 }
