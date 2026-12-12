@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Sans, Instrument_Serif } from "next/font/google";
+import { Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { Header } from "@/components/landing/header";
 import { Footer } from "@/components/landing/footer";
@@ -12,17 +12,10 @@ import { motionBootScript } from "@/lib/motion";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const dmSans = DM_Sans({
+const inter = Inter({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-dm-sans",
-});
-
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  display: "swap",
-  variable: "--font-instrument-serif",
+  variable: "--font-inter",
 });
 
 export const metadata: Metadata = { metadataBase: SITE_URL };
@@ -60,7 +53,7 @@ const software = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     // suppressHydrationWarning: lo script di avvio delle animazioni aggiunge un attributo a <html> prima di React.
-    <html lang="it" className={`${dmSans.variable} ${instrumentSerif.variable}`} suppressHydrationWarning>
+    <html lang="it" className={inter.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: motionBootScript }} />
       </head>
