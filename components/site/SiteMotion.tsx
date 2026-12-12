@@ -18,7 +18,7 @@ type Options = Parameters<typeof animate>[2];
  * nei contenitori di layout si scende di un livello, nelle collezioni compare ogni elemento.
  */
 const WRAPPERS = ".split-section, .content-body, .contact-layout, .faq-group, div:not([class]):not([data-slot])";
-const COLLECTIONS = ".page-header, .feature-cards, .price-grid, .timeline, .pain-list, .security-list, .fit-columns, .resource-list, .pilot-list, .text-blocks, .features-mobile, [data-slot='accordion']";
+const COLLECTIONS = ".page-header, .feature-cards, .price-grid, .timeline, .academy-days, .academy-lessons, .pain-list, .security-list, .fit-columns, .resource-list, .pilot-list, .text-blocks, .features-mobile, [data-slot='accordion']";
 /** Testi solo per screen reader, e il grafico della home che ha una sequenza sua. */
 const SKIP = "script, style, .sr-only, .hero-tag, .eyebrow:not(.page-header > *), .hero .chart-scene";
 

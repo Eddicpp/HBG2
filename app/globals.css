@@ -22,7 +22,9 @@
 }
 
 html { scroll-padding-top: calc(var(--header) + 18px); }
-body { background: var(--paper); color: var(--ink); font: 400 17px/1.55 var(--font-inter), system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+body { background: var(--paper); color: var(--ink); font: 400 17px/1.55 var(--font-inter), system-ui, sans-serif; }
+/* Cifre di larghezza fissa solo dove si incolonnano: in Inter allargano anche il trattino, e nei testi "video-lezione" si leggerebbe spaziato. */
+:where(table, .simulator-result, .price, .schedule, .product-frame, .stat) { font-variant-numeric: tabular-nums; }
 main { padding-top: var(--header); }
 main:focus { outline-offset: -2px; }
 p { max-width: 62ch; }
@@ -237,6 +239,8 @@ ol.content-list { list-style: decimal; }
 .status-label { width: fit-content; border-bottom: 1px solid var(--line); margin-bottom: 10px; font-size: 14px; color: var(--muted); }
 .explainer-frame { position: relative; min-width: 0; width: 100%; aspect-ratio: 16 / 9; background: var(--tint); }
 .explainer-frame :is(img, video) { display: block; width: 100%; height: 100%; object-fit: contain; }
+/* Poster diversi per desktop e mobile: il <picture> occupa tutto il riquadro, così l'immagine "fill" ha un genitore posizionato. */
+.explainer-frame picture { position: absolute; inset: 0; }
 .explainer-play { position: absolute; inset: auto auto 12px 50%; transform: translateX(-50%); white-space: nowrap; }
 
 .audience-layout, .security-layout, .faq-layout { align-items: start; }
@@ -433,6 +437,29 @@ ol.content-list { list-style: decimal; }
   .hero .plot { min-height: 200px; }
   .stat { padding: 33px; }
   .price-column { padding-inline: 26px; }
+}
+
+/* CashKing Academy: percorso dei 7 giorni (schede con checklist) e elenco delle video-lezioni in arrivo. */
+.academy-days { display: grid; gap: 16px; margin-top: 24px; }
+.academy-days > li { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; background: var(--tint); border: 1px solid var(--line); border-radius: 10px; padding: 22px; }
+.academy-days > li:last-child { border-color: var(--accent); }
+.academy-day-number { font-size: 36px; font-weight: 700; line-height: 1; letter-spacing: -.02em; color: var(--accent); }
+.academy-days h3 { font-size: 20px; }
+.academy-checklist { display: grid; gap: 8px; margin-top: 4px; font-size: 15px; }
+.academy-checklist li { position: relative; padding-left: 28px; }
+.academy-checklist li::before { content: ""; position: absolute; left: 0; top: .25em; width: 16px; height: 16px; border: 1.5px solid var(--muted); border-radius: 4px; background: white; }
+.academy-note { font-size: 14px; color: var(--muted); }
+.academy-more { margin-top: auto; padding-top: 4px; font-size: 15px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+.academy-lessons { margin-top: 20px; border-top: 1px solid var(--line); }
+.academy-lessons > li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: baseline; gap: 12px; padding-block: 14px; border-bottom: 1px solid var(--line); }
+.academy-lessons > li > span:first-child { font-size: 14px; color: var(--muted); }
+.academy-lessons .status-label { margin: 0; white-space: nowrap; }
+@media (min-width: 768px) {
+  .academy-days { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .academy-days > li:last-child { grid-column: 1 / -1; }
+}
+@media (min-width: 1024px) {
+  .academy-days { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 /* Animazioni: le comparse sono di components/site/SiteMotion.tsx, qui solo ciò che il CSS fa da sé. */

@@ -66,7 +66,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Footer />
         <MobileCtaBar />
         <SiteMotion />
-        <Analytics />
+        {/* Lo script /_vercel/insights/script.js esiste solo su Vercel: altrove (es. `next start` in locale) darebbe 404 in console. */}
+        {process.env.VERCEL && <Analytics />}
       </body>
     </html>
   );

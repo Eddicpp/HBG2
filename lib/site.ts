@@ -39,6 +39,7 @@ export const siteRoutes = [
 
   // Risorse
   route("/risorse", label.resources, { group: "resources", menu: "item", published: true }),
+  route("/academy", label.academy, { group: "resources", menu: "item", published: true }),
   route("/faq", label.faq, { group: "resources", menu: "item", published: true, menuLabel: menuLabels.faq }),
   route("/scadenze-16-2027.ics", label.calendar, { group: "resources", published: true }),
   route("/risorse/acconto-iva-2026", label.advanceVat),

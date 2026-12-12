@@ -1,4 +1,5 @@
 import { Audience } from "@/components/landing/audience";
+import { Academy } from "@/components/landing/academy";
 import { CashSimulator } from "@/components/landing/CashSimulator";
 import { Faq } from "@/components/landing/faq";
 import { Features } from "@/components/landing/features";
@@ -26,6 +27,7 @@ export default function Page() {
       <Problem />
       <Features><MoreLink path="/funzioni" label={siteCopy.allFeatures} /></Features>
       <HowItWorks><MoreLink path="/come-funziona" /></HowItWorks>
+      <Academy><MoreLink path="/academy" /></Academy>
       <CashSimulator />
       <Audience><MoreLink path="/per-chi-e" /></Audience>
       <Pricing><MoreLink path="/prezzi" /></Pricing>

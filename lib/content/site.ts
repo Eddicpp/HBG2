@@ -14,6 +14,7 @@ export const routeLabels = {
   faq: "FAQ",
   contacts: "Contatti",
   resources: "Guide e articoli",
+  academy: "CashKing Academy",
   about: "Chi siamo",
   excel: "Da Excel a CashKing",
   ets: "Enti del Terzo settore",
